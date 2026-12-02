@@ -1,4 +1,4 @@
-import { NotFoundTemplate } from "@/components/templates/public/NotFoundTemplate";
+import { NotFoundTemplate } from '@/components/templates/public/NotFoundTemplate';
 
 export interface NotFoundPageProps {
   requestedPath?: string | null;
