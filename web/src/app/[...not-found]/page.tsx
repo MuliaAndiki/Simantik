@@ -1,14 +1,14 @@
-import NotFound from '@/core/components/not-found';
-import BlankLayout from '@/core/layouts/blank.layout';
+import { notFound } from 'next/navigation';
+import { buildPageMetadata } from '@/utils/seo-metadata.util';
 
-const NotFoundPage = async () => {
-  return (
-    <main className="w-full">
-      <BlankLayout>
-        <NotFound />
-      </BlankLayout>
-    </main>
-  );
-};
+export const metadata = buildPageMetadata({
+  title: 'Halaman Tidak Ditemukan (404)',
+  description:
+    'Halaman yang kamu cari tidak ditemukan di platform SIMANTIK. Kembali ke beranda untuk mengakses modul dan tryout.',
+  canonicalPath: '/404',
+  robots: { index: false, follow: false },
+});
 
-export default NotFoundPage;
+export default function NotFoundPage() {
+  notFound();
+}

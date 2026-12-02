@@ -11,6 +11,8 @@ export * from './landing/LandingNewsSection';
 export * from './landing/LandingRecommendationSection';
 export * from './landing/LandingTryoutSection';
 export * from './landing/LandingValuePropsSection';
+export * from './not-found/NotFoundHeroSection';
+export * from './not-found/NotFoundQuickLinksSection';
 export * from './PublicFooter';
 export * from './PublicHeader';
 export * from './testimonials/TestimonialFeaturedSpotlight';
