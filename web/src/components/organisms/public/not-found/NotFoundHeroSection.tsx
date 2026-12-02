@@ -1,18 +1,11 @@
-import {
-  ArrowLeft,
-  BookOpen,
-  CheckCircle2,
-  Compass,
-  Home,
-  SearchX,
-} from "lucide-react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { ArrowLeft, BookOpen, CheckCircle2, Compass, SearchX } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
 import {
   ScribbleCircle,
   ScribbleSparkle,
   ScribbleUnderline,
-} from "@/components/atoms/doodles/ScribbleDoodles";
+} from '@/components/atoms/doodles/ScribbleDoodles';
 
 export interface NotFoundHeroSectionProps {
   requestedPath?: string | null;
@@ -20,16 +13,12 @@ export interface NotFoundHeroSectionProps {
 }
 
 const AVAILABLE_MODULES = [
-  { label: "Materi Belajar TKA Bahasa Indonesia", status: "Siap Diakses" },
-  { label: "Latihan Soal & Tryout Adaptif", status: "Siap Diakses" },
-  { label: "Dokumentasi & Warta Resmi", status: "Siap Diakses" },
+  { label: 'Materi Belajar TKA Bahasa Indonesia', status: 'Siap Diakses' },
+  { label: 'Latihan Soal & Tryout Adaptif', status: 'Siap Diakses' },
+  { label: 'Dokumentasi & Warta Resmi', status: 'Siap Diakses' },
 ] as const;
 
-export function NotFoundHeroSection({
-  requestedPath,
-  onGoBack,
-}: NotFoundHeroSectionProps) {
-  const router = useRouter();
+export function NotFoundHeroSection({ requestedPath, onGoBack }: NotFoundHeroSectionProps) {
   return (
     <section className="relative overflow-hidden pt-10 pb-12 lg:py-16">
       {/* Background Subtle Gradient Blobs matching LandingHeroSection */}
@@ -47,32 +36,25 @@ export function NotFoundHeroSection({
           <div className="lg:col-span-7 space-y-6 text-left">
             <div className="space-y-4">
               <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-slate-900 tracking-tight leading-[1.18] relative">
-                Halaman Ini{" "}
+                Halaman Ini{' '}
                 <span className="relative inline-block text-teal-700 bg-linear-to-r from-teal-700 to-emerald-600 bg-clip-text text-transparent">
                   Belum Ditemukan
-                  <ScribbleUnderline
-                    variant="wavy"
-                    color="#0D9488"
-                    delayMs={150}
-                  />
-                </span>{" "}
+                  <ScribbleUnderline variant="wavy" color="#0D9488" delayMs={150} />
+                </span>{' '}
                 di SIMANTIK
               </h1>
 
               <p className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed max-w-2xl">
-                Sepertinya tautan yang kamu tuju salah ketik, sudah dipindahkan,
-                atau telah diarsipkan. Jangan khawatir, kamu bisa langsung
-                kembali ke Beranda atau membuka halaman belajar, tryout, dan
-                panduan dari tautan di bawah ini.
+                Sepertinya tautan yang kamu tuju salah ketik, sudah dipindahkan, atau telah
+                diarsipkan. Jangan khawatir, kamu bisa langsung kembali ke Beranda atau membuka
+                halaman belajar, tryout, dan panduan dari tautan di bawah ini.
               </p>
             </div>
 
             {requestedPath && (
               <div className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-slate-200 bg-white/90 px-3.5 py-2 text-xs text-slate-600 shadow-2xs">
                 <SearchX className="w-4 h-4 text-amber-600 shrink-0" />
-                <span className="font-semibold text-slate-500 shrink-0">
-                  Alamat diakses:
-                </span>
+                <span className="font-semibold text-slate-500 shrink-0">Alamat diakses:</span>
                 <code className="font-mono text-slate-800 font-semibold truncate">
                   {requestedPath}
                 </code>
@@ -91,13 +73,13 @@ export function NotFoundHeroSection({
                   <span>Halaman Sebelumnya</span>
                 </button>
               ) : (
-                <div
-                  onClick={() => router.push("/help")}
+                <Link
+                  href="/help"
                   className="h-12 px-7 rounded-full bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200/90 font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-2xs"
                 >
                   <Compass className="w-4 h-4 text-teal-700" />
                   <span>Pusat Bantuan</span>
-                </div>
+                </Link>
               )}
             </div>
 
@@ -133,12 +115,8 @@ export function NotFoundHeroSection({
                     className="rounded-lg object-cover shrink-0"
                   />
                   <div>
-                    <div className="font-bold text-slate-900 leading-tight">
-                      Navigasi SIMANTIK
-                    </div>
-                    <div className="text-[11px] text-slate-500">
-                      Asesmen &amp; Pembelajaran TKA
-                    </div>
+                    <div className="font-bold text-slate-900 leading-tight">Navigasi SIMANTIK</div>
+                    <div className="text-[11px] text-slate-500">Asesmen &amp; Pembelajaran TKA</div>
                   </div>
                 </div>
               </div>
@@ -173,9 +151,7 @@ export function NotFoundHeroSection({
                     key={item.label}
                     className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2 text-xs"
                   >
-                    <span className="font-semibold text-slate-700 truncate">
-                      {item.label}
-                    </span>
+                    <span className="font-semibold text-slate-700 truncate">{item.label}</span>
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold text-teal-800 bg-cyan-50 border border-cyan-200/80 px-2 py-0.5 rounded-full shrink-0">
                       <span className="w-1.5 h-1.5 rounded-full bg-teal-600" />
                       {item.status}
@@ -200,12 +176,12 @@ export function NotFoundHeroSection({
                   </div>
                 </div>
 
-                <div
-                  onClick={() => router.push("/student/dashboard")}
+                <Link
+                  href="/student/dashboard"
                   className="px-3 py-1.5 rounded-full bg-[#F5B731] hover:bg-[#E5A721] text-slate-900 font-black text-xs shrink-0 shadow-2xs transition-colors"
                 >
                   Buka
-                </div>
+                </Link>
               </div>
             </div>
           </div>
