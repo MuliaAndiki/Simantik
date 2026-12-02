@@ -6,6 +6,7 @@ export * from './legal/LegalDocTemplate';
 export * from './onboarding/SchoolProposalTemplate';
 export * from './public/DocumentationTemplate';
 export * from './public/LandingTemplate';
+export * from './public/NotFoundTemplate';
 export * from './public/TestimonialsTemplate';
 export * from './public/TutorialsTemplate';
 export * from './student';

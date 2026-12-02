@@ -24,5 +24,6 @@ export * from './private/student/StudentTryoutPage';
 export * from './private/student/StudentTryoutResultPage';
 export * from './public/DocumentationPage';
 export * from './public/LandingPage';
+export * from './public/NotFoundPage';
 export * from './public/TestimonialsPage';
 export * from './public/TutorialsPage';
